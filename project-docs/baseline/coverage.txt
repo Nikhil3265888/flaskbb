@@ -1,4 +1,4 @@
-﻿Name                                        Stmts   Miss Branch BrPart  Cover
+Name                                        Stmts   Miss Branch BrPart  Cover
 -----------------------------------------------------------------------------
 flaskbb\__init__.py                             4      0      0      0   100%
 flaskbb\__main__.py                             2      2      0      0     0%
