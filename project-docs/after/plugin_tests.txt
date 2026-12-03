@@ -1,0 +1,63 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\DELL\Documents\flaskbb\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\DELL\Documents\flaskbb
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.5, cov-7.1.0, mock-3.17.0, xdist-3.8.0, xprocess-1.0.2
+collecting ... collected 52 items
+
+plugins/flaskbb-plugin-guard/tests/test_classifier.py::test_result_is_toxic_when_score_equals_threshold PASSED [  1%]
+plugins/flaskbb-plugin-guard/tests/test_classifier.py::test_result_is_not_toxic_just_below_threshold PASSED [  3%]
+plugins/flaskbb-plugin-guard/tests/test_classifier.py::test_result_rejects_scores_outside_0_to_1[-0.1] PASSED [  5%]
+plugins/flaskbb-plugin-guard/tests/test_classifier.py::test_result_rejects_scores_outside_0_to_1[1.5] PASSED [  7%]
+plugins/flaskbb-plugin-guard/tests/test_classifier.py::test_classifier_interface_cannot_be_used_directly PASSED [  9%]
+plugins/flaskbb-plugin-guard/tests/test_classifier.py::test_clean_text_scores_zero PASSED [ 11%]
+plugins/flaskbb-plugin-guard/tests/test_classifier.py::test_single_insult_is_detected PASSED [ 13%]
+plugins/flaskbb-plugin-guard/tests/test_classifier.py::test_two_insults_give_a_higher_score PASSED [ 15%]
+plugins/flaskbb-plugin-guard/tests/test_classifier.py::test_threat_is_detected_with_high_score PASSED [ 17%]
+plugins/flaskbb-plugin-guard/tests/test_classifier.py::test_matching_ignores_upper_and_lower_case PASSED [ 19%]
+plugins/flaskbb-plugin-guard/tests/test_classifier.py::test_words_inside_other_words_are_not_matched PASSED [ 21%]
+plugins/flaskbb-plugin-guard/tests/test_classifier.py::test_disagreement_is_not_toxic PASSED [ 23%]
+plugins/flaskbb-plugin-guard/tests/test_classifier.py::test_empty_text_is_safe PASSED [ 25%]
+plugins/flaskbb-plugin-guard/tests/test_classifier.py::test_custom_word_list_can_be_used PASSED [ 26%]
+plugins/flaskbb-plugin-guard/tests/test_classifier.py::test_latency_is_recorded PASSED [ 28%]
+plugins/flaskbb-plugin-guard/tests/test_plugin.py::test_plugin_is_discovered_and_loaded PASSED [ 30%]
+plugins/flaskbb-plugin-guard/tests/test_plugin.py::test_plugin_registers_its_settings PASSED [ 32%]
+plugins/flaskbb-plugin-guard/tests/test_plugin.py::test_settings_key_matches_plugin_name PASSED [ 34%]
+plugins/flaskbb-plugin-guard/tests/test_plugin.py::test_hook_checks_every_saved_post PASSED [ 36%]
+plugins/flaskbb-plugin-guard/tests/test_service.py::test_toxic_post_is_reported PASSED [ 38%]
+plugins/flaskbb-plugin-guard/tests/test_service.py::test_safe_post_is_not_reported PASSED [ 40%]
+plugins/flaskbb-plugin-guard/tests/test_service.py::test_score_equal_to_threshold_is_reported PASSED [ 42%]
+plugins/flaskbb-plugin-guard/tests/test_service.py::test_score_just_below_threshold_is_not_reported PASSED [ 44%]
+plugins/flaskbb-plugin-guard/tests/test_service.py::test_threshold_setting_is_used PASSED [ 46%]
+plugins/flaskbb-plugin-guard/tests/test_service.py::test_post_is_not_reported_twice PASSED [ 48%]
+plugins/flaskbb-plugin-guard/tests/test_service.py::test_disabled_detection_does_nothing PASSED [ 50%]
+plugins/flaskbb-plugin-guard/tests/test_service.py::test_moderator_posts_are_skipped PASSED [ 51%]
+plugins/flaskbb-plugin-guard/tests/test_service.py::test_moderator_posts_checked_when_exemption_is_off PASSED [ 53%]
+plugins/flaskbb-plugin-guard/tests/test_service.py::test_saving_a_toxic_post_creates_a_report_through_the_hook PASSED [ 55%]
+plugins/flaskbb-plugin-guard/tests/test_service.py::test_keyword_classifier_reports_a_rude_post_end_to_end PASSED [ 57%]
+plugins/flaskbb-plugin-guard/tests/test_service.py::test_classifier_failure_never_blocks_posting PASSED [ 59%]
+plugins/flaskbb-plugin-guard/tests/test_service.py::test_safe_post_score_is_stored PASSED [ 61%]
+plugins/flaskbb-plugin-guard/tests/test_service.py::test_toxic_post_score_is_stored_with_its_label PASSED [ 63%]
+plugins/flaskbb-plugin-guard/tests/test_service.py::test_skipped_posts_store_no_score PASSED [ 65%]
+plugins/flaskbb-plugin-guard/tests/test_service.py::test_migration_is_labelled_with_the_plugin_name PASSED [ 67%]
+plugins/flaskbb-plugin-guard/tests/test_service.py::test_keyword_classifier_is_the_fallback_without_ai_libraries PASSED [ 69%]
+plugins/flaskbb-plugin-guard/tests/test_service.py::test_ai_classifier_is_chosen_when_available PASSED [ 71%]
+plugins/flaskbb-plugin-guard/tests/test_service.py::test_a_service_set_by_hand_is_not_replaced PASSED [ 73%]
+plugins/flaskbb-plugin-guard/tests/test_service.py::test_warm_up_loads_the_classifier_once PASSED [ 75%]
+plugins/flaskbb-plugin-guard/tests/test_service.py::test_no_warm_up_during_tests PASSED [ 76%]
+plugins/flaskbb-plugin-guard/tests/test_service.py::test_default_threshold_is_fifty_percent PASSED [ 78%]
+plugins/flaskbb-plugin-guard/tests/test_transformer_classifier.py::test_highest_category_becomes_score_and_label PASSED [ 80%]
+plugins/flaskbb-plugin-guard/tests/test_transformer_classifier.py::test_nested_pipeline_output_is_handled PASSED [ 82%]
+plugins/flaskbb-plugin-guard/tests/test_transformer_classifier.py::test_model_is_loaded_only_once PASSED [ 84%]
+plugins/flaskbb-plugin-guard/tests/test_transformer_classifier.py::test_empty_text_is_safe_and_does_not_load_the_model PASSED [ 86%]
+plugins/flaskbb-plugin-guard/tests/test_transformer_classifier.py::test_label_is_none_when_every_category_is_low PASSED [ 88%]
+plugins/flaskbb-plugin-guard/tests/test_transformer_classifier.py::test_latency_is_recorded PASSED [ 90%]
+plugins/flaskbb-plugin-guard/tests/test_transformer_classifier.py::test_real_model_on_forum_examples[Thanks for setting this up, really helpful!-False] SKIPPED [ 92%]
+plugins/flaskbb-plugin-guard/tests/test_transformer_classifier.py::test_real_model_on_forum_examples[I disagree with your point, but I see where you are coming from.-False] SKIPPED [ 94%]
+plugins/flaskbb-plugin-guard/tests/test_transformer_classifier.py::test_real_model_on_forum_examples[Can someone help me reset my password?-False] SKIPPED [ 96%]
+plugins/flaskbb-plugin-guard/tests/test_transformer_classifier.py::test_real_model_on_forum_examples[This is a stupid idea and you are an idiot.-True] SKIPPED [ 98%]
+plugins/flaskbb-plugin-guard/tests/test_transformer_classifier.py::test_real_model_on_forum_examples[Shut up, nobody cares what you think.-True] SKIPPED [100%]
+
+======================= 47 passed, 5 skipped in 14.51s ========================
+pytest-xprocess reminder::Be sure to terminate the started process by running 'pytest --xkill' if you have not explicitly done so in your fixture with 'xprocess.getinfo(<process_name>).terminate()'.

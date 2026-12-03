@@ -1,0 +1,4 @@
+plugins\flaskbb-plugin-guard\flaskbb_guard\classifier.py - A (55.67)
+plugins\flaskbb-plugin-guard\flaskbb_guard\models.py - A (100.00)
+plugins\flaskbb-plugin-guard\flaskbb_guard\service.py - A (58.86)
+plugins\flaskbb-plugin-guard\flaskbb_guard\__init__.py - A (58.08)
