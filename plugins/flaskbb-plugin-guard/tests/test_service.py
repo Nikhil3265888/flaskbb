@@ -245,3 +245,79 @@ def test_default_threshold_is_fifty_percent():
     # chosen from the evaluation (see project-docs/evaluation/results.md)
     service = ToxicityDetectionService(FixedClassifier(0.5), config={})
     assert service.threshold == 0.5
+
+
+# ---------- FR7: scanning existing posts ----------
+
+from click.testing import CliRunner  # noqa: E402
+from flask.cli import AppGroup, ScriptInfo  # noqa: E402
+from flaskbb_guard.classifier import KeywordClassifier  # noqa: E402
+
+RUDE = "You are an idiot."
+FRIENDLY = "Thanks, this is a really helpful answer."
+
+
+def old_posts(topic, user, monkeypatch, *texts):
+    """Posts saved while detection was off, like posts written before installing."""
+    monkeypatch.setattr(flaskbb_guard, "_service", make_service(0.0, GUARD_AUTOMOD_ENABLED=False))
+    posts = [new_reply(topic, user, text) for text in texts]
+    assert all(scores_for(p) == [] for p in posts)
+    return posts
+
+
+def keyword_service():
+    # detection is switched off: the scan is an explicit admin action, so it still runs
+    config = {"GUARD_AUTOMOD_ENABLED": False, "GUARD_AUTOMOD_THRESHOLD": 50}
+    return ToxicityDetectionService(KeywordClassifier(), config=config)
+
+
+def test_scan_scores_old_posts_and_reports_the_toxic_one(topic, user, monkeypatch):
+    rude, friendly = old_posts(topic, user, monkeypatch, RUDE, FRIENDLY)
+
+    summary = keyword_service().scan_posts()
+
+    assert len(scores_for(rude)) == 1
+    assert len(scores_for(friendly)) == 1
+    assert len(reports_for(rude)) == 1
+    assert reports_for(friendly) == []
+    assert summary.toxic >= 1
+    assert summary.reported >= 1
+
+
+def test_scan_dry_run_saves_nothing(topic, user, monkeypatch):
+    (rude,) = old_posts(topic, user, monkeypatch, RUDE)
+
+    summary = keyword_service().scan_posts(dry_run=True)
+
+    assert summary.toxic >= 1
+    assert summary.reported == 0
+    assert scores_for(rude) == []
+    assert reports_for(rude) == []
+
+
+def test_second_scan_skips_posts_already_scored(topic, user, monkeypatch):
+    (rude,) = old_posts(topic, user, monkeypatch, RUDE)
+    service = keyword_service()
+
+    service.scan_posts()
+    second = service.scan_posts()
+
+    assert second.checked == 0
+    assert len(scores_for(rude)) == 1
+    assert len(reports_for(rude)) == 1
+
+
+def test_scan_command_prints_a_summary(application, topic, user, monkeypatch):
+    old_posts(topic, user, monkeypatch, RUDE)
+    monkeypatch.setattr(flaskbb_guard, "_service", keyword_service())
+    cli = AppGroup()
+    flaskbb_guard.flaskbb_cli(cli=cli, app=application)
+
+    result = CliRunner().invoke(
+        cli, ["guard", "scan", "--dry-run"], obj=ScriptInfo(create_app=lambda: application)
+    )
+
+    assert result.exit_code == 0, result.output
+    assert "keyword classifier" in result.output
+    assert "Toxic: " in result.output
+    assert "Dry run" in result.output
