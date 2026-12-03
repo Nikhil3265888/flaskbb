@@ -1,0 +1,8 @@
+Name                                                       Stmts   Miss Branch BrPart  Cover   Missing
+------------------------------------------------------------------------------------------------------
+plugins\flaskbb-plugin-guard\flaskbb_guard\__init__.py        54      4      6      1    88%   88-89, 102-103
+plugins\flaskbb-plugin-guard\flaskbb_guard\classifier.py      85      1     22      2    97%   147->152, 150
+plugins\flaskbb-plugin-guard\flaskbb_guard\models.py          16      1      0      0    94%   27
+plugins\flaskbb-plugin-guard\flaskbb_guard\service.py         63      1     12      1    97%   76
+------------------------------------------------------------------------------------------------------
+TOTAL                                                        218      7     40      4    95%

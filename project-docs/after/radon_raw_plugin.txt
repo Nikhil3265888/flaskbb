@@ -1,0 +1,60 @@
+plugins\flaskbb-plugin-guard\flaskbb_guard\classifier.py
+    LOC: 170
+    LLOC: 106
+    SLOC: 109
+    Comments: 8
+    Single comments: 11
+    Multi: 12
+    Blank: 38
+    - Comment Stats
+        (C % L): 5%
+        (C % S): 7%
+        (C + M % L): 12%
+plugins\flaskbb-plugin-guard\flaskbb_guard\models.py
+    LOC: 27
+    LLOC: 24
+    SLOC: 20
+    Comments: 0
+    Single comments: 1
+    Multi: 0
+    Blank: 6
+    - Comment Stats
+        (C % L): 0%
+        (C % S): 0%
+        (C + M % L): 0%
+plugins\flaskbb-plugin-guard\flaskbb_guard\service.py
+    LOC: 120
+    LLOC: 71
+    SLOC: 84
+    Comments: 5
+    Single comments: 11
+    Multi: 5
+    Blank: 20
+    - Comment Stats
+        (C % L): 4%
+        (C % S): 6%
+        (C + M % L): 8%
+plugins\flaskbb-plugin-guard\flaskbb_guard\__init__.py
+    LOC: 126
+    LLOC: 63
+    SLOC: 92
+    Comments: 2
+    Single comments: 7
+    Multi: 4
+    Blank: 23
+    - Comment Stats
+        (C % L): 2%
+        (C % S): 2%
+        (C + M % L): 5%
+** Total **
+    LOC: 443
+    LLOC: 264
+    SLOC: 305
+    Comments: 15
+    Single comments: 30
+    Multi: 21
+    Blank: 87
+    - Comment Stats
+        (C % L): 3%
+        (C % S): 5%
+        (C + M % L): 8%
