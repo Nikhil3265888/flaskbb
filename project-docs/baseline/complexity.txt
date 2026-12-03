@@ -1,4 +1,4 @@
-﻿flaskbb\app.py
+flaskbb\app.py
     F 655:0 load_plugins - C (20)
     F 176:0 configure_app - C (14)
     F 276:0 configure_legacy_settings - B (8)

@@ -1,4 +1,4 @@
-﻿flaskbb\app.py - A (41.09)
+flaskbb\app.py - A (41.09)
 flaskbb\deprecation.py - A (83.29)
 flaskbb\email.py - A (100.00)
 flaskbb\exceptions.py - A (100.00)

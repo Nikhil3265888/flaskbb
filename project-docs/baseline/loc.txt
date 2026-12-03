@@ -1,4 +1,4 @@
-﻿flaskbb\app.py
+flaskbb\app.py
     LOC: 747
     LLOC: 364
     SLOC: 511
