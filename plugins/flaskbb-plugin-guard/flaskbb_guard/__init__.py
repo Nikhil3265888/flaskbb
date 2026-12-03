@@ -5,6 +5,7 @@ import os
 import sys
 import threading
 
+import click
 from flaskbb.settings import BoolSetting, flaskbb_config, IntSetting, SettingGroup
 from pluggy import HookimplMarker
 
@@ -101,6 +102,39 @@ def flaskbb_additional_setup(app):
         return
     if starting_server or app.config.get("GUARD_PRELOAD_MODEL", False):
         warm_up(app)
+
+
+@hookimpl
+def flaskbb_cli(cli, app):
+    """Add the ``flaskbb guard scan`` command (FR7)."""
+
+    @cli.group()
+    def guard():
+        """FlaskBB-Guard toxicity detection commands."""
+
+    @guard.command("scan")
+    @click.option(
+        "--dry-run", is_flag=True, help="Score posts but save nothing and report nothing."
+    )
+    @click.option("--rescan", is_flag=True, help="Also re-check posts that already have a score.")
+    @click.option("--limit", type=int, default=None, help="Check at most this many posts.")
+    def scan(dry_run, rescan, limit):
+        """Check existing posts for toxicity and report toxic ones to moderators."""
+        service = get_service()
+        click.echo(
+            f"Scanning posts with the {service.classifier.name} classifier "
+            f"(threshold {service.threshold:.0%}){' - DRY RUN' if dry_run else ''}..."
+        )
+        summary = service.scan_posts(dry_run=dry_run, rescan=rescan, limit=limit)
+        click.echo(f"Checked: {summary.checked}")
+        click.echo(f"Skipped (staff): {summary.skipped}")
+        click.echo(f"Toxic: {summary.toxic}")
+        if dry_run:
+            click.echo("Dry run: no scores saved and no reports created.")
+        else:
+            click.echo(f"New reports: {summary.reported}")
+
+    return guard
 
 
 @hookimpl

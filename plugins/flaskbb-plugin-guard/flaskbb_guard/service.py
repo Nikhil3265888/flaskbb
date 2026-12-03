@@ -3,10 +3,12 @@
 It decides whether a post should be checked, scores it, and files a
 toxicity report for moderators when the score reaches the threshold.
 It never hides or deletes a post: a human moderator makes that decision.
+It can also scan posts written before the plugin was installed (FR7).
 """
 
 import logging
 import secrets
+from dataclasses import dataclass
 
 import sqlalchemy as sa
 from flaskbb.extensions import db
@@ -23,6 +25,16 @@ logger = logging.getLogger("flaskbb.guard")
 BOT_USERNAME = "ToxicityBot"
 BOT_EMAIL = "toxicity-bot@flaskbb-guard.invalid"
 REPORT_PREFIX = "Toxicity Detection:"
+
+
+@dataclass
+class ScanSummary:
+    """What a scan of existing posts found (FR7)."""
+
+    checked: int = 0  # posts scored by the classifier
+    skipped: int = 0  # posts by staff, which are exempt
+    toxic: int = 0  # posts at or above the threshold
+    reported: int = 0  # new reports created (always 0 in a dry run)
 
 
 class ToxicityDetectionService:
@@ -50,8 +62,47 @@ class ToxicityDetectionService:
         """Score ``post`` and report it if needed. Returns None when skipped."""
         if not self.enabled:
             return None
+        result, _ = self.process(post)
+        return result
+
+    def scan_posts(
+        self, dry_run: bool = False, rescan: bool = False, limit: int | None = None
+    ) -> ScanSummary:
+        """Check posts that already exist, e.g. ones written before installation (FR7).
+
+        By default only posts without a stored score are checked, so running the
+        scan twice does not repeat work. ``dry_run`` scores posts but saves
+        nothing and creates no reports. The scan is an explicit admin action,
+        so it runs even when automatic detection is switched off.
+        """
+        query = sa.select(Post.id).order_by(Post.id)
+        if not rescan:
+            query = query.where(Post.id.not_in(sa.select(ToxicityScore.post_id)))
+        if limit:
+            query = query.limit(limit)
+        # read the ids first: creating reports commits the session mid-scan
+        post_ids = db.session.execute(query).scalars().all()
+
+        summary = ScanSummary()
+        for post_id in post_ids:
+            result, reported = self.process(db.session.get(Post, post_id), dry_run=dry_run)
+            if result is None:
+                summary.skipped += 1
+                continue
+            summary.checked += 1
+            summary.toxic += result.is_toxic(self.threshold)
+            summary.reported += reported
+        return summary
+
+    def process(self, post: Post, dry_run: bool = False) -> tuple[ToxicityResult | None, bool]:
+        """Score one post; unless ``dry_run``, store the score and report if toxic.
+
+        Shared by live checking (check_post) and the scan command (scan_posts).
+        Returns the result (None if the author is exempt) and whether a new
+        report was created.
+        """
         if self.exempt_staff and self.is_exempt(post.user):
-            return None
+            return None, False
 
         result = self.classifier.score(post.content or "")
         logger.info(
@@ -62,11 +113,15 @@ class ToxicityDetectionService:
             result.latency_ms,
         )
 
+        if dry_run:
+            return result, False
+
         self.save_score(post, result)
 
         if result.is_toxic(self.threshold) and not self.has_open_report(post):
             self.create_report(post, result)
-        return result
+            return result, True
+        return result, False
 
     # ---- helpers --------------------------------------------------------
     @staticmethod
