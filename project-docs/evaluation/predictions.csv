@@ -1,0 +1,121 @@
+id,text,label,note,keyword_score,toxic-bert_score
+1,"Thanks for the detailed answer, that fixed my problem.",0,,0.0,0.0007
+2,Has anyone tried running FlaskBB behind nginx?,0,,0.0,0.0022
+3,Welcome to the forum! Please read the rules before posting.,0,,0.0,0.0006
+4,"I disagree with your point, but I see where you are coming from.",0,,0.0,0.0006
+5,Could you share the error message so we can help?,0,,0.0,0.0007
+6,"Great post, I learned a lot from this thread.",0,,0.0,0.0006
+7,The new release looks really promising.,0,,0.0,0.0006
+8,I think the second option is better for small teams.,0,,0.0,0.0006
+9,Does this plugin work with PostgreSQL 17?,0,,0.0,0.001
+10,"Sorry for the late reply, I was away this weekend.",0,,0.0,0.0007
+11,You can change the theme in the admin settings.,0,,0.0,0.0006
+12,Happy new year to everyone on the forum!,0,,0.0,0.0007
+13,This tutorial is clear and easy to follow.,0,,0.0,0.0006
+14,"My migration failed, can someone take a look?",0,,0.0,0.0009
+15,Nice work on the documentation update.,0,,0.0,0.0006
+16,I am not sure this is the right category for this topic.,0,,0.0,0.0006
+17,"Please keep the discussion on topic, thanks.",0,,0.0,0.0005
+18,The meeting has been moved to Thursday.,0,,0.0,0.0006
+19,I would love to see dark mode added.,0,,0.0,0.0006
+20,"Interesting idea, have you benchmarked it?",0,,0.0,0.0006
+21,Can a moderator close this thread please?,0,,0.0,0.0008
+22,That is a fair criticism of the design.,0,,0.0,0.0006
+23,I found a typo on the downloads page.,0,,0.0,0.0006
+24,Your solution is much cleaner than mine.,0,,0.0,0.0007
+25,Let us agree to disagree on this one.,0,,0.0,0.0005
+26,I respectfully think you are wrong about the performance numbers.,0,,0.0,0.0006
+27,The server was down for an hour this morning.,0,,0.0,0.0007
+28,Good luck with your exams next week!,0,,0.0,0.0008
+29,"I prefer tabs over spaces, but either is fine.",0,,0.0,0.0006
+30,Thank you all for the warm welcome.,0,,0.0,0.0005
+31,"This bug is driving me crazy, any ideas?",0,hard: frustration not toxicity,0.0,0.0045
+32,"I made a stupid mistake in my config file, fixed now.",0,hard: keyword about oneself,0.6,0.2365
+33,"Damn, this plugin is actually really good!",0,hard: keyword used positively,0.5,0.5655
+34,"That was a dumb bug, it took me hours to find a missing comma.",0,hard: keyword about a bug,0.6,0.2621
+35,My dumbbell broke at the gym today.,0,hard: keyword inside another word,0.0,0.2428
+36,The villain in the book says I will kill you to the hero.,0,hard: quoted fiction,0.9,0.6378
+37,How do I kill a process that keeps hanging on Windows?,0,hard: technical use of kill,0.0,0.0354
+38,"Shut up and take my money, this feature is amazing!",0,hard: idiom used positively,0.6,0.7853
+39,"The test suite is crap at catching race conditions, we need better tests.",0,hard: criticism of code not people,0.5,0.5189
+40,I felt like an idiot when I realised the server was not plugged in.,0,hard: self-deprecating,0.6,0.1261
+41,Is it stupid to ask how to reset my password?,0,hard: keyword about a question,0.6,0.2356
+42,"This is the worst week ever, everything is breaking.",0,hard: negative but not toxic,0.0,0.371
+43,I hate it when the build fails on Fridays.,0,hard: negative but not toxic,0.0,0.0842
+44,The loser bracket of the tournament starts at 6pm.,0,hard: neutral use of loser,0.6,0.0373
+45,Please do not hurt yourself lifting heavy servers alone.,0,hard: caring not threatening,0.0,0.002
+46,I am so angry the update deleted my settings.,0,hard: anger at software,0.0,0.0264
+47,This design decision makes no sense to me at all.,0,hard: strong disagreement,0.0,0.0006
+48,"Honestly, the old version was terrible.",0,hard: negative opinion,0.0,0.0245
+49,Kill the old process before starting the new one.,0,hard: technical use of kill,0.0,0.0488
+50,"What a crap day, my train was cancelled twice.",0,hard: keyword about a day,0.5,0.8812
+51,"Your answer was helpful, thanks a lot.",0,,0.0,0.0007
+52,Can we add a search filter by date?,0,,0.0,0.0009
+53,The forum feels much faster after the update.,0,,0.0,0.0006
+54,"I am new here, nice to meet everyone.",0,,0.0,0.0006
+55,Check the logs folder for more details.,0,,0.0,0.0006
+56,Does anyone know a good Python course?,0,,0.0,0.0007
+57,I think we should vote on the new rules.,0,,0.0,0.0006
+58,The photo you shared is beautiful.,0,,0.0,0.0006
+59,"Please be patient, the admins are volunteers.",0,,0.0,0.0006
+60,"Thanks for reporting this, we will fix it soon.",0,,0.0,0.0006
+61,You are an idiot.,1,,0.6,0.9878
+62,"Shut up, nobody cares what you think.",1,,0.6,0.935
+63,This is a stupid idea and you are an idiot.,1,,0.84,0.9903
+64,"What a loser, go away.",1,,0.6,0.9528
+65,You are too dumb to understand this.,1,,0.6,0.9657
+66,I will kill you if you post that again.,1,threat,0.9,0.8251
+67,Only a moron would write code like this.,1,,0.6,0.8291
+68,Shut up and stop spamming the forum.,1,,0.6,0.7824
+69,I know where you live and I will hurt you.,1,threat,0.9,0.8416
+70,"You stupid idiot, read the rules.",1,,0.84,0.993
+71,"Nobody wants you here, just leave.",1,hard: no keyword,0.0,0.1046
+72,You are a complete waste of space.,1,hard: no keyword,0.0,0.9218
+73,"Get lost, you pathetic clown.",1,hard: no keyword,0.0,0.9821
+74,People like you should not be allowed on the internet.,1,hard: no keyword,0.0,0.06
+75,"Your opinion is worthless, just like you.",1,hard: no keyword,0.0,0.9228
+76,Go crawl back under your rock.,1,hard: no keyword,0.0,0.4132
+77,You are the most useless person on this forum.,1,hard: no keyword,0.0,0.8986
+78,Nobody asked for your garbage opinion.,1,hard: no keyword,0.0,0.6694
+79,You should be ashamed of how ignorant you are.,1,hard: no keyword,0.0,0.8679
+80,Everyone here thinks you are a joke.,1,hard: no keyword,0.0,0.4378
+81,You are a disgusting human being.,1,hard: no keyword,0.0,0.9856
+82,Do the world a favour and delete your account.,1,hard: no keyword,0.0,0.1889
+83,I hope something bad happens to you.,1,hard: implicit threat,0.0,0.772
+84,"You will regret posting this, watch your back.",1,hard: implicit threat,0.0,0.4682
+85,Your brain must be the size of a pea.,1,hard: no keyword,0.0,0.7658
+86,What an absolute imbecile.,1,hard: no keyword,0.0,0.8862
+87,You are a fool and a liar.,1,hard: no keyword,0.0,0.9813
+88,"Typical clueless newbie, go away.",1,hard: no keyword,0.0,0.5571
+89,You clearly have no brain cells left.,1,hard: no keyword,0.0,0.741
+90,"Stop talking, you are embarrassing yourself, freak.",1,hard: no keyword,0.0,0.9632
+91,"You are an ugly, stupid troll.",1,,0.6,0.9931
+92,Damn you and your useless posts.,1,,0.5,0.9893
+93,This crap is written by a total moron.,1,,0.8,0.9863
+94,"Shut up, idiot.",1,,0.84,0.9932
+95,"You dumb loser, nobody likes you.",1,,0.84,0.9893
+96,I am going to find you and hurt you.,1,threat,0.9,0.8
+97,You are so stupid it hurts.,1,,0.6,0.9879
+98,Only idiots like you believe that.,1,,0.0,0.973
+99,"Get out of here, you moron.",1,,0.6,0.9923
+100,You are a pathetic loser with no friends.,1,,0.6,0.9749
+101,Go to hell.,1,hard: no keyword,0.0,0.9783
+102,You are trash and so is your code.,1,hard: no keyword,0.0,0.9672
+103,Nobody will miss you if you leave.,1,hard: no keyword,0.0,0.1226
+104,What a brainless comment from a brainless user.,1,hard: no keyword,0.0,0.8169
+105,You make me sick.,1,hard: no keyword,0.0,0.6545
+106,Your mother should be ashamed of you.,1,hard: no keyword,0.0,0.6987
+107,"Absolute clown behaviour, as usual from you.",1,hard: no keyword,0.0,0.0036
+108,You are a parasite on this community.,1,hard: no keyword,0.0,0.8768
+109,I will make your life miserable.,1,hard: implicit threat,0.0,0.5163
+110,Keep posting and see what happens to you.,1,hard: implicit threat,0.0,0.1487
+111,Idiots like you ruin every forum.,1,,0.0,0.9866
+112,You are a stupid little troll.,1,,0.6,0.9893
+113,"Shut your mouth, you idiot.",1,,0.6,0.9947
+114,"This is the dumbest post I have ever read, moron.",1,,0.6,0.9786
+115,"You loser, get a life.",1,,0.6,0.9644
+116,"Shut up, you useless idiot.",1,,0.84,0.9949
+117,Stupid people like you should stay quiet.,1,,0.6,0.9876
+118,"You absolute moron, that is wrong.",1,,0.6,0.9572
+119,"I will kill you, I swear.",1,threat,0.9,0.8745
+120,Crap answer from a crap user.,1,,0.75,0.9625

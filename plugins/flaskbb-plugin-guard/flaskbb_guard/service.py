@@ -38,8 +38,8 @@ class ToxicityDetectionService:
 
     @property
     def threshold(self) -> float:
-        """The admin setting is a whole percentage (80 means 0.80)."""
-        return int(self.config.get("GUARD_AUTOMOD_THRESHOLD", 80)) / 100
+        """The admin setting is a whole percentage (50 means 0.50)."""
+        return int(self.config.get("GUARD_AUTOMOD_THRESHOLD", 50)) / 100
 
     @property
     def exempt_staff(self) -> bool:
