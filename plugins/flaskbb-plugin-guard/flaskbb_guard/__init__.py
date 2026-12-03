@@ -28,7 +28,7 @@ SETTINGS = SettingGroup(
         ),
         IntSetting(
             key="AUTOMOD_THRESHOLD",
-            value=80,
+            value=50,  # chosen from the evaluation: best recall/precision balance
             min=0,
             max=100,
             name="Report threshold (%)",

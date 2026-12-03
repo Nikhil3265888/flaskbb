@@ -239,3 +239,9 @@ def test_no_warm_up_during_tests(application, monkeypatch):
     monkeypatch.setattr(flaskbb_guard, "warm_up", lambda app: started.append(app))
     flaskbb_guard.flaskbb_additional_setup(application)
     assert started == []
+
+
+def test_default_threshold_is_fifty_percent():
+    # chosen from the evaluation (see project-docs/evaluation/results.md)
+    service = ToxicityDetectionService(FixedClassifier(0.5), config={})
+    assert service.threshold == 0.5

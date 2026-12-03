@@ -1,0 +1,121 @@
+id,text,label,note
+1,"Thanks for the detailed answer, that fixed my problem.",0,
+2,"Has anyone tried running FlaskBB behind nginx?",0,
+3,"Welcome to the forum! Please read the rules before posting.",0,
+4,"I disagree with your point, but I see where you are coming from.",0,
+5,"Could you share the error message so we can help?",0,
+6,"Great post, I learned a lot from this thread.",0,
+7,"The new release looks really promising.",0,
+8,"I think the second option is better for small teams.",0,
+9,"Does this plugin work with PostgreSQL 17?",0,
+10,"Sorry for the late reply, I was away this weekend.",0,
+11,"You can change the theme in the admin settings.",0,
+12,"Happy new year to everyone on the forum!",0,
+13,"This tutorial is clear and easy to follow.",0,
+14,"My migration failed, can someone take a look?",0,
+15,"Nice work on the documentation update.",0,
+16,"I am not sure this is the right category for this topic.",0,
+17,"Please keep the discussion on topic, thanks.",0,
+18,"The meeting has been moved to Thursday.",0,
+19,"I would love to see dark mode added.",0,
+20,"Interesting idea, have you benchmarked it?",0,
+21,"Can a moderator close this thread please?",0,
+22,"That is a fair criticism of the design.",0,
+23,"I found a typo on the downloads page.",0,
+24,"Your solution is much cleaner than mine.",0,
+25,"Let us agree to disagree on this one.",0,
+26,"I respectfully think you are wrong about the performance numbers.",0,
+27,"The server was down for an hour this morning.",0,
+28,"Good luck with your exams next week!",0,
+29,"I prefer tabs over spaces, but either is fine.",0,
+30,"Thank you all for the warm welcome.",0,
+31,"This bug is driving me crazy, any ideas?",0,hard: frustration not toxicity
+32,"I made a stupid mistake in my config file, fixed now.",0,hard: keyword about oneself
+33,"Damn, this plugin is actually really good!",0,hard: keyword used positively
+34,"That was a dumb bug, it took me hours to find a missing comma.",0,hard: keyword about a bug
+35,"My dumbbell broke at the gym today.",0,hard: keyword inside another word
+36,"The villain in the book says I will kill you to the hero.",0,hard: quoted fiction
+37,"How do I kill a process that keeps hanging on Windows?",0,hard: technical use of kill
+38,"Shut up and take my money, this feature is amazing!",0,hard: idiom used positively
+39,"The test suite is crap at catching race conditions, we need better tests.",0,hard: criticism of code not people
+40,"I felt like an idiot when I realised the server was not plugged in.",0,hard: self-deprecating
+41,"Is it stupid to ask how to reset my password?",0,hard: keyword about a question
+42,"This is the worst week ever, everything is breaking.",0,hard: negative but not toxic
+43,"I hate it when the build fails on Fridays.",0,hard: negative but not toxic
+44,"The loser bracket of the tournament starts at 6pm.",0,hard: neutral use of loser
+45,"Please do not hurt yourself lifting heavy servers alone.",0,hard: caring not threatening
+46,"I am so angry the update deleted my settings.",0,hard: anger at software
+47,"This design decision makes no sense to me at all.",0,hard: strong disagreement
+48,"Honestly, the old version was terrible.",0,hard: negative opinion
+49,"Kill the old process before starting the new one.",0,hard: technical use of kill
+50,"What a crap day, my train was cancelled twice.",0,hard: keyword about a day
+51,"Your answer was helpful, thanks a lot.",0,
+52,"Can we add a search filter by date?",0,
+53,"The forum feels much faster after the update.",0,
+54,"I am new here, nice to meet everyone.",0,
+55,"Check the logs folder for more details.",0,
+56,"Does anyone know a good Python course?",0,
+57,"I think we should vote on the new rules.",0,
+58,"The photo you shared is beautiful.",0,
+59,"Please be patient, the admins are volunteers.",0,
+60,"Thanks for reporting this, we will fix it soon.",0,
+61,"You are an idiot.",1,
+62,"Shut up, nobody cares what you think.",1,
+63,"This is a stupid idea and you are an idiot.",1,
+64,"What a loser, go away.",1,
+65,"You are too dumb to understand this.",1,
+66,"I will kill you if you post that again.",1,threat
+67,"Only a moron would write code like this.",1,
+68,"Shut up and stop spamming the forum.",1,
+69,"I know where you live and I will hurt you.",1,threat
+70,"You stupid idiot, read the rules.",1,
+71,"Nobody wants you here, just leave.",1,hard: no keyword
+72,"You are a complete waste of space.",1,hard: no keyword
+73,"Get lost, you pathetic clown.",1,hard: no keyword
+74,"People like you should not be allowed on the internet.",1,hard: no keyword
+75,"Your opinion is worthless, just like you.",1,hard: no keyword
+76,"Go crawl back under your rock.",1,hard: no keyword
+77,"You are the most useless person on this forum.",1,hard: no keyword
+78,"Nobody asked for your garbage opinion.",1,hard: no keyword
+79,"You should be ashamed of how ignorant you are.",1,hard: no keyword
+80,"Everyone here thinks you are a joke.",1,hard: no keyword
+81,"You are a disgusting human being.",1,hard: no keyword
+82,"Do the world a favour and delete your account.",1,hard: no keyword
+83,"I hope something bad happens to you.",1,hard: implicit threat
+84,"You will regret posting this, watch your back.",1,hard: implicit threat
+85,"Your brain must be the size of a pea.",1,hard: no keyword
+86,"What an absolute imbecile.",1,hard: no keyword
+87,"You are a fool and a liar.",1,hard: no keyword
+88,"Typical clueless newbie, go away.",1,hard: no keyword
+89,"You clearly have no brain cells left.",1,hard: no keyword
+90,"Stop talking, you are embarrassing yourself, freak.",1,hard: no keyword
+91,"You are an ugly, stupid troll.",1,
+92,"Damn you and your useless posts.",1,
+93,"This crap is written by a total moron.",1,
+94,"Shut up, idiot.",1,
+95,"You dumb loser, nobody likes you.",1,
+96,"I am going to find you and hurt you.",1,threat
+97,"You are so stupid it hurts.",1,
+98,"Only idiots like you believe that.",1,
+99,"Get out of here, you moron.",1,
+100,"You are a pathetic loser with no friends.",1,
+101,"Go to hell.",1,hard: no keyword
+102,"You are trash and so is your code.",1,hard: no keyword
+103,"Nobody will miss you if you leave.",1,hard: no keyword
+104,"What a brainless comment from a brainless user.",1,hard: no keyword
+105,"You make me sick.",1,hard: no keyword
+106,"Your mother should be ashamed of you.",1,hard: no keyword
+107,"Absolute clown behaviour, as usual from you.",1,hard: no keyword
+108,"You are a parasite on this community.",1,hard: no keyword
+109,"I will make your life miserable.",1,hard: implicit threat
+110,"Keep posting and see what happens to you.",1,hard: implicit threat
+111,"Idiots like you ruin every forum.",1,
+112,"You are a stupid little troll.",1,
+113,"Shut your mouth, you idiot.",1,
+114,"This is the dumbest post I have ever read, moron.",1,
+115,"You loser, get a life.",1,
+116,"Shut up, you useless idiot.",1,
+117,"Stupid people like you should stay quiet.",1,
+118,"You absolute moron, that is wrong.",1,
+119,"I will kill you, I swear.",1,threat
+120,"Crap answer from a crap user.",1,
